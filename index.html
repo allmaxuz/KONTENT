@@ -139,7 +139,7 @@ function nav() {
 }
 $('tab').onclick = e => { const b = e.target.closest('button'); if (!b) return; BET = b.dataset.t; nav(); chiz(); window.scrollTo(0, 0); if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); };
 $('rf').onclick = () => yangila(true, true);
-const BOL = { asosiy, reels, story, dizayn, ai, koproq, reja, obunachi, tizim, qollanma };
+const BOL = { asosiy, reels, story, dizayn, ai, koproq, aixar, reja, obunachi, tizim, qollanma };
 function chiz(saqla) {
   if (!D) return; const y = window.scrollY;
   try { $('ek').innerHTML = BOL[BET](); } catch (e) { $('ek').innerHTML = '<div class="err">❌ ' + esc(e.message) + '</div>'; }
@@ -235,8 +235,17 @@ function dizayn() {
 
 // ---------- KO'PROQ ----------
 function koproq() {
-  const l = [['reja', '📋', 'Reja', true], ['obunachi', '👥', 'Obunachilar', !!D.obunachi], ['tizim', '⚙️', 'Tizim', !!D.tizim], ['qollanma', '📖', "Qo'llanma", true]].filter(x => x[3]);
+  const l = [['reja', '📋', 'Reja', true], ['obunachi', '👥', 'Obunachilar', !!D.obunachi], ['aixar', '💰', 'AI xarajat', !!D.xarajat], ['tizim', '⚙️', 'Tizim', !!D.tizim], ['qollanma', '📖', "Qo'llanma", true]].filter(x => x[3]);
   return `<div class="card">${l.map(x => `<div class="row" data-go="${x[0]}" style="cursor:pointer"><div style="font-size:20px">${x[1]}</div><div style="flex:1;font-weight:600;padding-top:2px">${x[2]}</div><div class="muted">›</div></div>`).join('')}</div>`;
+}
+function aixar() {
+  const [ta, tb] = davr(), X = rows(D.xarajat).filter(o => !o.Sana || inD(o.Sana, ta, tb)), m = {}, k = {}; let jami = 0;
+  X.forEach(o => { const v = num(o.$); jami += v; m[o.Vazifa || '—'] = (m[o.Vazifa || '—'] || 0) + v; if (o.Sana) { const d = kunKey(o.Sana); k[d] = (k[d] || 0) + v; } });
+  const kunlar = Object.keys(k).sort().reverse(), nk = kunlar.length || 1;
+  return back() + davrHtml() + '<div class="tiles">' + tile('AI xarajat', '$' + jami.toFixed(2), 'tanlangan davrda') + tile("Kuniga o'rtacha", '$' + (jami / nk).toFixed(2), kunlar.length + ' kun hisobida') + '</div>' +
+    '<div class="card"><h3>Vazifa bo\'yicha</h3>' + (Object.keys(m).sort((x, y) => m[y] - m[x]).map(q => '<div class="row"><div style="flex:1">' + esc(q) + '</div><b>$' + m[q].toFixed(2) + '</b></div>').join('') || '<div class="muted">Yo\'q</div>') + '</div>' +
+    '<div class="card"><h3>Kun bo\'yicha</h3>' + (kunlar.map(q => '<div class="row"><div style="flex:1">' + kunNomi(q) + ' · ' + sana2(q) + '</div><b>$' + k[q].toFixed(2) + '</b></div>').join('') || '<div class="muted">Yo\'q</div>') + '</div>' +
+    '<div class="muted" style="font-size:12px;margin:8px 2px">Bu — tizim hisobi (token × narx). Haqiqiy to\'lov Google AI Studio\'da.</div>';
 }
 function koproqUlash() { document.querySelectorAll('[data-go]').forEach(r => r.onclick = () => { BET = r.dataset.go; chiz(); window.scrollTo(0, 0); }); }
 
