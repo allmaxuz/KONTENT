@@ -310,5 +310,106 @@ async function yubor(t) {
 })();
 </script>
 <!--qamrov-oyna--><style>#qamrovOyna{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;flex-direction:column;justify-content:flex-end;z-index:99999;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#qamrovOyna .b{background:#fff;color:#0b0b0b;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;display:flex;flex-direction:column;gap:10px}#qamrovOyna h3{margin:0;font-size:16px}#qamrovOyna .s{overflow-y:auto;display:flex;flex-direction:column;gap:6px}#qamrovOyna .r{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:9px 11px;border-radius:10px;background:#f3f4f2}#qamrovOyna .r.w{background:#fef3c7;color:#92400e}#qamrovOyna .r b{white-space:nowrap}#qamrovOyna .n{font-size:11px;color:#71717a}#qamrovOyna button{height:48px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:15px;background:#22c55e;color:#0b0b0b}</style><div id="qamrovOyna"><div class="b"><h3>📅 Ma'lumot qaysi sanadan boshlanadi</h3><div class="s"><div class="r"><span>📊 Kunlik, Obunachilar, Reels</span><b>01.01.2026 dan</b></div><div class="r"><span>🎞 Story</span><b>06.06.2026 dan</b></div><div class="r w"><span>🎨 Dizayn (hisobot)</span><b>08.11.2026 dan</b></div><div class="r"><span>📣 Reklama (Meta)</span><b>31.07.2026 dan</b></div><div class="r"><span>🏬 Tashriflar (Savdo, TIROX)</span><b>01.01.2026 dan</b></div></div><div class="n">Sanadan oldingi kunlar hisobotga kirmaydi — davr shundan oldin boshlansa, raqam to'liq bo'lmaydi. Yangilangan: 28.11.2026</div><button onclick="document.getElementById('qamrovOyna').remove()">OK</button></div></div><script>(function(){var s=document.querySelector('#qamrovOyna .s');if(!s)return;var A='https://script.google.com/macros/s/AKfycbyjGWxsw7JpEFdPp82hIzyDWitedZ2b_ddKBODILW9TJnJPM3mBQxV55ZwzLYGY2g_f/exec';var f=function(d){return d.split('-').reverse().join('.')};var t=new Date(),p=new Date(t.getFullYear(),t.getMonth()-1,1),ps=p.getFullYear()+'-'+('0'+(p.getMonth()+1)).slice(-2)+'-01';fetch(A,{method:'POST',body:JSON.stringify({metod:'qamrovOchiq',a:{baza:'kontent'}})}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)return;var h=j.r.royxat.filter(function(g){return g.a}).map(function(g){return '<div class="r'+(g.a>ps?' w':'')+'"><span>'+g.n+'</span><b>'+f(g.a)+' dan</b></div>'}).join('');if(h){s.innerHTML=h;var n=document.querySelector('#qamrovOyna .n');if(n)n.innerHTML='Sanadan oldingi kunlar hisobotga kirmaydi — davr shundan oldin boshlansa, raqam to\'liq bo\'lmaydi. Jadvaldan avtomatik: '+f(j.r.bugun);}}).catch(function(){});})();</script><!--/qamrov-oyna-->
+<!--premium-emoji-->
+<style>
+.pe{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em;line-height:1;position:relative}
+.it .m .pe,.kt .pe,.k .pe{display:inline-block;overflow:visible;white-space:nowrap;font-size:inherit;text-overflow:clip}
+.pe.ok,.it .m .pe.ok{color:transparent;text-shadow:none}
+.pe.ok>svg,.pe.ok>img,.pe.ok>video{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js"></script>
+<script>
+(function () {
+  var X = null, F = null, RE = null, VER = '', DB = null;
+  var SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|SELECT|TITLE|CODE|PRE)$/;
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function idb(fn) {
+    try {
+      var r = indexedDB.open('kb_pe', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('k'); };
+      r.onsuccess = function () { DB = r.result; fn(); };
+      r.onerror = function () { fn(); };
+    } catch (e) { fn(); }
+  }
+  function idbGet(k, cb) { try { var q = DB.transaction('k').objectStore('k').get(k); q.onsuccess = function () { cb(q.result); }; q.onerror = function () { cb(null); }; } catch (e) { cb(null); } }
+  function idbSet(k, v) { try { DB.transaction('k', 'readwrite').objectStore('k').put(v, k); } catch (e) {} }
+  function build() {
+    var keys = Object.keys(X).sort(function (a, b) { return b.length - a.length; });
+    if (!keys.length) { RE = null; return; }
+    RE = new RegExp('(' + keys.map(esc).join('|') + ')️?', 'g');
+  }
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.isIntersecting ? mount(e.target) : unmount(e.target); });
+  }, { rootMargin: '120px' }) : null;
+  function mount(el) {
+    if (el._a || el.classList.contains('ok')) return;
+    var id = el.getAttribute('data-pe'), f = F && F[id];
+    if (!f || !f.d) return;
+    try {
+      if (f.t === 'tgs' && window.lottie) {
+        el._a = lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: true, animationData: JSON.parse(f.d), rendererSettings: { progressiveLoad: true } });
+      } else if (f.t === 'webm') {
+        var v = document.createElement('video'); v.muted = true; v.loop = true; v.autoplay = true; v.setAttribute('playsinline', ''); v.src = 'data:video/webm;base64,' + f.d; el.appendChild(v); el._a = { destroy: function () { v.remove(); } };
+      } else if (f.t === 'webp') {
+        var im = document.createElement('img'); im.src = 'data:image/webp;base64,' + f.d; el.appendChild(im); el._a = { destroy: function () { im.remove(); } };
+      } else return;
+      el.classList.add('ok');
+    } catch (e) {}
+  }
+  function unmount(el) {
+    if (!el._a) return;
+    try { el._a.destroy(); } catch (e) {}
+    el._a = null; el.classList.remove('ok');
+    Array.prototype.slice.call(el.children).forEach(function (c) { c.remove(); });
+  }
+  function wrap(root) {
+    if (!RE || !root) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p || SKIP.test(p.nodeName) || (p.closest && p.closest('.pe,[contenteditable],.nope'))) return NodeFilter.FILTER_REJECT;
+        RE.lastIndex = 0; return RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var list = [], n; while ((n = tw.nextNode())) list.push(n);
+    list.forEach(function (t) {
+      var s = t.nodeValue, fr = document.createDocumentFragment(), last = 0, m; RE.lastIndex = 0;
+      while ((m = RE.exec(s))) {
+        var id = X[m[1]]; if (!id) continue;
+        if (m.index > last) fr.appendChild(document.createTextNode(s.slice(last, m.index)));
+        var sp = document.createElement('span'); sp.className = 'pe'; sp.setAttribute('data-pe', id); sp.textContent = m[0];
+        fr.appendChild(sp); if (io) io.observe(sp); else mount(sp);
+        last = m.index + m[0].length;
+      }
+      if (last < s.length) fr.appendChild(document.createTextNode(s.slice(last)));
+      t.parentNode.replaceChild(fr, t);
+    });
+  }
+  var busy = false, pend = [];
+  function plan(n) { pend.push(n); if (busy) return; busy = true; requestAnimationFrame(function () { busy = false; var l = pend; pend = []; l.forEach(function (z) { if (z.isConnected) wrap(z); }); }); }
+  function ishga() {
+    wrap(document.body);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === 'characterData') { if (m.target.parentNode) plan(m.target.parentNode); }
+        else m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && !n.classList.contains('pe')) plan(n); else if (n.nodeType === 3 && n.parentNode) plan(n.parentNode); });
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  function yukla() {
+    if (typeof tg === 'undefined' || !tg || !tg.initData) { setTimeout(yukla, 400); return; }
+    idb(function () {
+      idbGet('p', function (c) {
+        if (c && c.x) { X = c.x; F = c.f; VER = c.v; build(); ishga(); }
+        api({ amal: 'emoji', v: VER }).then(function (r) {
+          if (!r || !r.v) return;
+          if (r.x) { X = r.x; F = r.f; VER = r.v; idbSet('p', { v: r.v, x: r.x, f: r.f }); build(); if (!c) ishga(); else wrap(document.body); }
+        }).catch(function () {});
+      });
+    });
+  }
+  yukla();
+})();
+</script>
 </body>
 </html>
